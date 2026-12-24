@@ -1,0 +1,131 @@
+/* El jardín de Haad en 3D: la interfaz sobre el juego.
+   Todo lleva el prefijo j3- para convivir con los estilos del sitio de Haad sin tocarlos.
+   Las letras salen de las variables del sitio (--font-script, --font-serif, --font-nav) cuando existen. */
+.j3-stage {
+  --j3-ink: #0b0612;
+  --j3-glass: rgba(15, 8, 25, .8);
+  --j3-plum: #3a0a52;
+  --j3-lilac: #e9baff;
+  --j3-gold: #e8c46a;
+  --j3-parch: #f3e6c4;
+  --j3-parch-ink: #2a123a;
+  --j3-script: var(--font-script, 'Beau Rivage', 'Snell Roundhand', 'Apple Chancery', cursive);
+  --j3-serif: var(--font-serif, 'Cormorant Garamond', Georgia, 'Times New Roman', serif);
+  --j3-ui: var(--font-nav, 'Syne', 'Trebuchet MS', 'Segoe UI', sans-serif);
+  --j3-top: 14px;      /* dónde empieza la barra de arriba */
+  --j3-low: 0px;       /* cuánto ocupa abajo la interfaz del sitio */
+  position: absolute; inset: 0; overflow: hidden; color: #fff; font-family: var(--j3-ui);
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.j3-stage *, .j3-stage *::before, .j3-stage *::after { box-sizing: border-box; }
+.j3-stage [hidden] { display: none !important; }
+.j3-stage button { font: inherit; color: inherit; cursor: pointer; }
+.j3-stage :focus-visible { outline: 2px solid var(--j3-gold); outline-offset: 3px; }
+#j3-game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#j3-game.j3-px { image-rendering: pixelated; }
+.j3-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(125% 100% at 50% 44%, rgba(11,6,18,0) 56%, rgba(11,6,18,.34) 100%); }
+.j3-iris { position: absolute; inset: 0; display: none; pointer-events: none; }
+
+/* ---- letreros de cada lugar ---- */
+.j3-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.j3-tag { position: absolute; left: 0; top: 0; opacity: 0; padding: 6px 15px 5px; border-radius: 999px; background: rgba(15,8,25,.82); border: 1px solid rgba(233,186,255,.55); color: #f6e7c8; font-family: var(--j3-serif); font-weight: 600; font-size: 1.02rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; will-change: transform, opacity; }
+
+/* ---- nombre del lugar ---- */
+.j3-zone { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); width: max-content; max-width: 92%; text-align: center; font-family: var(--j3-script); font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; text-shadow: 0 2px 18px rgba(0,0,0,.85); opacity: 0; transition: opacity .7s; pointer-events: none; }
+.j3-zone.on { opacity: 1; }
+
+/* ---- barra superior ---- */
+.j3-top { position: absolute; left: 16px; right: 16px; top: var(--j3-top); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; pointer-events: none; transition: opacity .5s; }
+.j3-top > * { pointer-events: auto; }
+.j3-at-title .j3-top, .j3-at-title .j3-keys { opacity: 0; pointer-events: none; }
+.j3-at-title .j3-top > * { pointer-events: none; }
+.j3-pill { margin: 0; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; background: var(--j3-glass); border: 1px solid rgba(233,186,255,.28); white-space: nowrap; }
+button.j3-pill:hover { background: #4b1a6e; }
+.j3-notes { color: var(--j3-gold); font-variant-numeric: tabular-nums; margin-right: auto; }
+.j3-notes b { font-size: 1rem; margin-right: 6px; vertical-align: -1px; }
+
+/* ---- cinta de acción ---- */
+.j3-prompt { position: absolute; left: 50%; bottom: calc(66px + var(--j3-low)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 30px 8px 24px; border: 0; border-radius: 4px; background: linear-gradient(#f8ecd0, #e9d6a8); color: var(--j3-parch-ink) !important; font-family: var(--j3-serif) !important; font-style: italic; font-weight: 500; font-size: 1.2rem !important; box-shadow: 0 6px 22px rgba(0,0,0,.5); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); white-space: nowrap; }
+.j3-prompt kbd { font-family: var(--j3-ui); font-style: normal; font-weight: 700; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; background: var(--j3-plum); color: #fff; border-radius: 999px; padding: 5px 10px; }
+.j3-keys { transition: opacity .5s; position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; text-align: center; font-size: .66rem; letter-spacing: .08em; color: rgba(255,255,255,.86); text-shadow: 0 1px 6px #000; pointer-events: none; }
+.j3-keys b { color: var(--j3-gold); font-weight: 700; }
+
+/* ---- controles táctiles ---- */
+.j3-touch { display: none; }
+.j3-at-title .j3-touch { visibility: hidden; }
+.j3-is-touch .j3-touch { display: flex; position: absolute; right: 16px; bottom: calc(22px + var(--j3-low)); gap: 10px; align-items: flex-end; }
+.j3-is-touch .j3-keys { display: none; }
+.j3-is-touch .j3-prompt { bottom: calc(118px + var(--j3-low)); }
+.j3-tbtn { width: 68px; height: 68px; border-radius: 50%; background: var(--j3-glass) !important; border: 1px solid rgba(233,186,255,.45) !important; font-size: .6rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; touch-action: none; }
+.j3-tbtn.j3-big { width: 84px; height: 84px; background: rgba(109,43,176,.85) !important; }
+.j3-stick { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; background: rgba(15,8,25,.45); border: 1px solid rgba(233,186,255,.4); pointer-events: none; }
+.j3-stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(233,186,255,.75); }
+
+/* ---- portada (solo cuando el juego vive solo) ---- */
+.j3-title { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; padding: 24px clamp(18px, 5vw, 64px) clamp(24px, 6vh, 60px); background: linear-gradient(100deg, rgba(11,6,18,.9) 0%, rgba(11,6,18,.62) 34%, rgba(11,6,18,0) 62%); transition: opacity .6s; overflow: auto; }
+.j3-title.j3-gone { opacity: 0; pointer-events: none; }
+.j3-title .j3-logo { position: absolute; left: clamp(18px, 5vw, 64px); top: 22px; width: 132px; height: auto; }
+.j3-eyebrow { margin: 0; font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--j3-gold); }
+.j3-title h1 { margin: 0; font-family: var(--j3-script); font-weight: 400; font-size: clamp(3.4rem, 9vw, 6.6rem); line-height: .86; text-wrap: balance; text-shadow: 0 4px 30px rgba(0,0,0,.6); max-width: 9ch; }
+.j3-lead { margin: 0; max-width: 34ch; font-family: var(--j3-serif); font-size: clamp(1.1rem, 2.1vw, 1.4rem); line-height: 1.32; color: #f1e6f8; }
+.j3-play { margin-top: 6px; padding: 16px 30px; border-radius: 999px; border: 1px solid var(--j3-lilac); background: #6d2bb0; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 0 34px rgba(176,38,255,.55); }
+.j3-play:hover { background: #8436d3; }
+.j3-how { margin: 0; font-size: .66rem; letter-spacing: .06em; color: rgba(255,255,255,.72); max-width: 44ch; line-height: 1.6; }
+
+/* ---- página de cuento (tarjeta) ---- */
+.j3-panel { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; padding: 20px 16px; background: rgba(11,6,18,.66); overflow: auto; }
+.j3-card { width: min(560px, 100%); max-height: 100%; overflow: auto; padding: 26px clamp(20px, 5vw, 38px) 24px; background: radial-gradient(120% 90% at 50% 0%, #fbf2da, var(--j3-parch) 60%, #e3cf9f); color: var(--j3-parch-ink); border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.7), inset 0 0 0 1px rgba(58,10,82,.25), inset 0 0 0 6px rgba(243,230,196,.9), inset 0 0 0 7px rgba(58,10,82,.3); animation: j3-unfold .35s ease; }
+.j3-card.j3-wide { width: min(880px, 100%); }
+@keyframes j3-unfold { from { transform: translateY(14px) scale(.97); opacity: 0; } }
+.j3-card img { display: block; width: auto; max-width: 100%; height: auto; max-height: 52vh; border-radius: 3px; margin: 0 auto 16px; box-shadow: 0 0 0 3px #caa23a, 0 8px 24px rgba(0,0,0,.35); }
+.j3-kicker { margin: 0 0 2px; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #6d2bb0; }
+.j3-card h2 { margin: 0 0 10px; font-family: var(--j3-script); font-weight: 400; font-size: clamp(2.6rem, 7vw, 3.6rem); line-height: .95; text-wrap: balance; color: var(--j3-parch-ink); }
+.j3-body { margin: 0; font-family: var(--j3-serif); font-size: 1.22rem; line-height: 1.4; max-width: 62ch; white-space: pre-line; }
+.j3-card.j3-poem .j3-body { font-style: italic; }
+.j3-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.j3-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--j3-plum) !important; background: transparent; color: var(--j3-parch-ink) !important; font-family: var(--j3-ui) !important; font-size: .68rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.j3-btn.j3-main { background: var(--j3-plum); color: #fff !important; }
+.j3-btn:hover { background: #6d2bb0; color: #fff !important; }
+.j3-nogl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: var(--j3-serif); font-size: 1.3rem; background: var(--j3-ink); }
+
+@media (max-width: 560px) {
+  .j3-zone { top: 76px; }
+  .j3-pill .j3-lbl { display: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .j3-title { background: linear-gradient(0deg, rgba(11,6,18,.94) 0%, rgba(11,6,18,.7) 42%, rgba(11,6,18,0) 70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j3-zone, .j3-title, .j3-top, .j3-site { transition: none; }
+  .j3-card { animation: none; }
+}
+
+/* ================================================================ dentro del sitio de Haad ================================================================ */
+/* el jardín plano se guarda (sigue ahí por si el aparato no puede con el 3D) y el mundo ocupa su lugar */
+.j3-on #garden > .scene, .j3-on #garden > .fade, .j3-on #garden > .iris, .j3-on #view-world > .pad { display: none !important; }
+.j3-on #garden { cursor: default; touch-action: none; background: #0b120d url(../assets/garden/hongos.jpg) center/cover; }
+.j3-on #garden::before { content: none; }
+.j3-on:not(.j3-ready) #garden::after { content: 'Abriendo el jardín…'; position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-family: var(--font-script, serif); font-size: clamp(1.4rem, 4vw, 2.2rem); text-shadow: 0 2px 14px #000, 0 0 30px #000; z-index: 1; pointer-events: none; }
+.j3-site { transition: opacity .5s ease; }
+.j3-on:not(.j3-ready) .j3-site { opacity: 0; }
+.j3-site { --j3-top: calc(var(--nav-h, 90px) + 6px); --j3-low: 104px; }
+.j3-site .j3-top { left: clamp(12px, 3vw, 40px); right: clamp(12px, 3vw, 40px); }
+.j3-site .j3-pill { font-family: var(--j3-ui); font-weight: 400; font-size: .82rem; letter-spacing: .04em; text-transform: none; padding: 7px 14px; color: var(--oro, #f6e3ad); border-color: rgba(246,227,173,.45); }
+.j3-site button.j3-pill { background: rgba(27,14,38,.86) !important; border: 1px solid rgba(246,227,173,.45) !important; color: var(--oro, #f6e3ad) !important; font-family: var(--j3-ui) !important; font-size: .82rem !important; padding: 7px 14px !important; border-radius: 999px !important; }
+.j3-site button.j3-pill:hover { background: #4b1a6e !important; }
+.j3-site .j3-tag { font-weight: 400; font-size: 1.05rem; letter-spacing: .06em; border-color: rgba(246,227,173,.55); color: var(--oro, #f6e3ad); }
+.j3-site .j3-prompt { font-style: normal; font-size: 1.25rem !important; }
+.j3-site .j3-prompt kbd { font-size: .8rem; letter-spacing: .04em; text-transform: none; }
+.j3-site .j3-tbtn { font-family: var(--j3-ui) !important; font-size: .78rem !important; letter-spacing: .02em; text-transform: none; color: var(--oro, #f6e3ad) !important; border-radius: 50% !important; }
+.j3-site .j3-kicker { font-family: var(--j3-serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: .02em; text-transform: none; color: #6d2bb0; }
+.j3-site .j3-card h2 { font-weight: 700; font-size: clamp(1.6rem, 4.6vw, 2.5rem); line-height: 1.12; color: #4d2466; }
+.j3-site .j3-btn { font-size: .92rem !important; font-weight: 400; letter-spacing: .02em; text-transform: none; padding: 10px 18px !important; border-radius: 999px !important; }
+.j3-site .j3-btn.j3-main { background: var(--j3-plum) !important; }
+.j3-site .j3-btn:hover { background: #6d2bb0 !important; }
+/* leyendo el poemario: el mundo queda quieto y borroso detrás del libro */
+.leyendo #j3-game { filter: blur(4px) brightness(.55); }
+.leyendo .j3-top, .leyendo .j3-prompt, .leyendo .j3-touch, .leyendo .j3-labels, .leyendo .j3-stick { visibility: hidden; }
+@media (max-width: 760px) {
+  .j3-site { --j3-top: calc(var(--nav-h, 90px) + 48px); --j3-low: 112px; }
+  .j3-site .j3-pill, .j3-site button.j3-pill { font-size: .74rem !important; padding: 6px 11px !important; }
+}

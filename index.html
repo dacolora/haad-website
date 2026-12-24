@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="j3-on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="css/style.css?v=13">
 <link rel="stylesheet" href="css/garden.css?v=7">
 <link rel="stylesheet" href="css/cuento.css?v=5">
+<link rel="stylesheet" href="jardin3d/jardin3d.css?v=1">
+<link rel="preload" as="image" href="assets/garden/conejo-espalda-salto.webp" type="image/webp" fetchpriority="high">
 <script>
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
     var idScript = document.createElement('script');
@@ -294,8 +296,22 @@
 
   <div class="portal-flash" id="portalFlash"></div>
 
-  <script src="js/diary-loader.js"></script>
-  <script src="js/main.js?v=16"></script>
-  <script src="js/garden.js?v=10"></script>
+  <script fetchpriority="high" src="js/diary-loader.js"></script>
+  <script fetchpriority="high" src="js/main.js?v=16"></script>
+  <script>
+    window.JARDIN_CFG = { site: true, base: 'jardin3d/', paint: 'assets/garden/', mount: '#garden', fallback: 'js/garden.js?v=10' };
+    // si el mundo 3D no baja, o el navegador es muy viejo para entenderlo, vuelve el jardín plano
+    window.addEventListener('load', function () {
+      if (JARDIN_CFG.vivo) return;
+      document.documentElement.classList.remove('j3-on');
+      document.body.appendChild(document.createElement('script')).src = JARDIN_CFG.fallback;
+    });
+  </script>
+  <script defer fetchpriority="high" src="jardin3d/vendor/three.min.js"></script>
+  <script defer fetchpriority="high" src="jardin3d/vendor/GLTFLoader.js"></script>
+  <script defer fetchpriority="high" src="jardin3d/rabbit3.js?v=1"></script>
+  <script defer fetchpriority="high" src="jardin3d/zona-relojes.js?v=1"></script>
+  <script defer fetchpriority="high" src="jardin3d/zona-biblioteca.js?v=1"></script>
+  <script defer fetchpriority="high" src="jardin3d/game.js?v=1"></script>
 </body>
 </html>
